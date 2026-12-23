@@ -2032,16 +2032,8 @@ AntiCommutatorDefinition[J[i_,\[Alpha]_],J[j_,\[Beta]_]]:= OperatorProduct[J[i,\
 AntiCommutatorDefinition[J[i_,\[Alpha]_,\[Gamma]_],J[j_,\[Beta]_,\[Phi]_]]:= OperatorProduct[J[i,\[Alpha],\[Gamma]],J[j,\[Beta],\[Phi]]] + OperatorProduct[J[j,\[Beta],\[Phi]],J[i,\[Alpha],\[Gamma]]]
 
 
-OperatorProduct[J[i_,\[Alpha]_],J[j_,\[Beta]_]]:=If[i===j,
-										\[Delta][\[Alpha],\[Beta],Evaluation->Identical]+I/2 \[HBar] \[Epsilon][\[Alpha],\[Beta],CoordinateFind[\[Alpha],\[Beta]]] J[i,CoordinateFind[\[Alpha],\[Beta]]],
-										J[i,\[Alpha]]**J[j,\[Beta]]
-									]
-
-
-OperatorProduct[J[i_,\[Alpha]_,\[Gamma]_],J[j_,\[Beta]_,\[Phi]_]]:=If[i===j && \[Gamma]===\[Phi],
-											\[Delta][\[Alpha],\[Beta],Evaluation->Identical]+I/2 \[HBar] \[Epsilon][\[Alpha],\[Beta],CoordinateFind[\[Alpha],\[Beta]]] J[i,CoordinateFind[\[Alpha],\[Beta]],\[Gamma]],
-											J[i,\[Alpha],\[Gamma]]**J[j,\[Beta],\[Phi]]
-										]
+(*Products of J on the same site are left as products: unlike the Pauli matrices, they have no simplification rule that holds for every spin.*)
+OperatorProduct[J[m__],J[n__]]:=J[m]**J[n]
 
 
 fermitest[J]:=False;
